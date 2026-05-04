@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DBV Technologies (DBV/DBVT) — Analyse 04/05/2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#04060f;--surface:#080c18;--surface2:#0d1226;--border:#131a30;
+    --heading:#eef0ff;--text:#b8bde0;--sub:#6872a8;
+    --green:#34d399;--red:#f87171;--yellow:#fbbf24;--orange:#fb923c;
+    --blue:#38bdf8;--purple:#c084fc;--indigo:#818cf8;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Exo 2',sans-serif;font-size:15px;line-height:1.65}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px 60px}
+
+  .hero{position:relative;padding:52px 36px 44px;border-bottom:1px solid var(--border);overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 80% 40%,rgba(129,140,248,0.08) 0%,transparent 70%);pointer-events:none}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(129,140,248,0.10);border:1px solid rgba(129,140,248,0.3);border-radius:20px;padding:4px 16px;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--indigo);text-transform:uppercase;margin-bottom:18px}
+  h1{font-size:2.8rem;font-weight:700;color:var(--heading);letter-spacing:-.02em;line-height:1.1;margin-bottom:4px}
+  h1 span{color:var(--indigo)}
+  .hero-ct{font-size:13px;color:var(--sub);margin-bottom:14px;padding:6px 0;border-bottom:1px solid var(--border)}
+  .hero-ct strong{color:var(--text)}
+  .tagline{font-size:1.05rem;color:var(--sub);font-style:italic;margin-bottom:22px;max-width:700px}
+  .course-line{font-family:'JetBrains Mono',monospace;font-size:1.6rem;font-weight:700;color:var(--heading);display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+  .dn-b{font-size:1rem;padding:4px 12px;border-radius:8px;background:rgba(248,113,113,0.12);color:var(--red);border:1px solid rgba(248,113,113,0.22)}
+  .hmeta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12.5px;color:var(--sub)}
+  .hmeta strong{color:var(--text)}
+  .npc{font-size:11px;color:#4a5080;font-style:italic;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+
+  /* TRÉSO BOX */
+  .treso-box{background:rgba(52,211,153,0.08);border:2px solid rgba(52,211,153,0.4);border-radius:12px;padding:16px 22px;margin-top:18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .tbig{font-family:'JetBrains Mono',monospace;font-size:2.2rem;font-weight:700;color:var(--green);flex-shrink:0;line-height:1}
+  .tsub{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--sub);margin-top:3px}
+  .ttxt{font-size:13.5px;color:#a7f3d0;line-height:1.6}
+  .ttxt strong{color:var(--green)}
+
+  /* STRIP CATALYSEURS */
+  .cat-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+  .cs{border-radius:10px;padding:14px 16px;border:2px solid;text-align:center}
+  .cs.r{background:rgba(248,113,113,0.08);border-color:rgba(248,113,113,0.4)}
+  .cs.g{background:rgba(52,211,153,0.07);border-color:rgba(52,211,153,0.25)}
+  .cs.y{background:rgba(251,191,36,0.07);border-color:rgba(251,191,36,0.25)}
+  .csl{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px}
+  .cs.r .csl{color:var(--red)}.cs.g .csl{color:var(--green)}.cs.y .csl{color:var(--yellow)}
+  .csv{font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:700}
+  .cs.r .csv{color:var(--red)}.cs.g .csv{color:var(--green)}.cs.y .csv{color:var(--yellow)}
+  .css2{font-size:11px;margin-top:4px;color:var(--sub)}
+
+  /* AVERTISSEMENT ADS */
+  .ads-box{background:rgba(251,191,36,0.07);border:1px solid rgba(251,191,36,0.3);border-radius:10px;padding:12px 16px;margin-top:14px;font-size:13px;color:#fde68a;line-height:1.6}
+
+  section{margin-top:42px}
+  .stitle{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--indigo);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .stitle::after{content:'';flex:1;height:1px;background:var(--border)}
+
+  .alert{display:flex;gap:12px;padding:14px 18px;border-radius:10px;margin-bottom:10px;border-left:3px solid;font-size:14px}
+  .alert .ico{font-size:1rem;flex-shrink:0;margin-top:1px}
+  .alert strong{display:block;font-size:12.5px;font-weight:700;margin-bottom:3px}
+  .ag{background:rgba(52,211,153,0.07);border-color:var(--green);color:#a7f3d0}.ag strong{color:var(--green)}
+  .aw{background:rgba(251,191,36,0.07);border-color:var(--yellow);color:#fde68a}.aw strong{color:var(--yellow)}
+  .ar{background:rgba(248,113,113,0.07);border-color:var(--red);color:#fecaca}.ar strong{color:var(--red)}
+  .ab{background:rgba(56,189,248,0.07);border-color:var(--blue);color:#bae6fd}.ab strong{color:var(--blue)}
+  .ai{background:rgba(129,140,248,0.07);border-color:var(--indigo);color:#c7d2fe}.ai strong{color:var(--indigo)}
+
+  .kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 14px 14px}
+  .kl{font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+  .kv{font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:700;color:var(--heading);line-height:1}
+  .kd{font-size:11px;margin-top:5px}
+  .ku{color:var(--green)}.kdn{color:var(--red)}.kn{color:var(--sub)}.kw{color:var(--yellow)}.ki{color:var(--indigo)}.kb{color:var(--blue)}
+  .ks{font-size:11px;color:var(--sub);margin-top:3px}
+
+  /* P&L BOX */
+  .pl-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;margin-top:14px;position:relative;overflow:hidden}
+  .pl-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--indigo),var(--green))}
+  .pl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+  .pk{background:rgba(129,140,248,0.07);border:1px solid rgba(129,140,248,0.2);border-radius:10px;padding:14px;text-align:center}
+  .pkl{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+  .pkv{font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:700;color:var(--indigo)}
+  .pkv.g{color:var(--green)}.pkv.r{color:var(--red)}.pkv.y{color:var(--yellow)}
+  .pks{font-size:11.5px;color:#6872a8;margin-top:4px}
+
+  /* PIPELINE */
+  .pip-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .pp{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:18px;position:relative;overflow:hidden}
+  .pp::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px}
+  .pp.vp::before{background:var(--green)}
+  .pp.vm::before{background:var(--blue)}
+  .pp h3{font-size:.85rem;font-weight:700;margin-bottom:8px}
+  .pp.vp h3{color:var(--green)}.pp.vm h3{color:var(--blue)}
+  .pp ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+  .pp ul li{font-size:13px;color:#6872a8;padding-left:12px;position:relative}
+  .pp ul li::before{content:'›';position:absolute;left:0;font-weight:700}
+  .pp.vp ul li::before{color:var(--green)}.pp.vm ul li::before{color:var(--blue)}
+
+  /* FIBONACCI */
+  .fw{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;margin-top:12px}
+  .fw h3{font-size:1rem;font-weight:700;color:var(--heading);margin-bottom:6px}
+  .fw p{font-size:13px;color:var(--sub);margin-bottom:16px}
+  .fib-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .fib-col-title{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+  .frow{display:grid;grid-template-columns:100px 1fr 90px;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(19,26,48,0.5)}
+  .frow:last-child{border-bottom:none}
+  .frow.cours{background:rgba(129,140,248,0.08);border-radius:7px;padding:9px 10px;margin:2px -10px;border:1px solid rgba(129,140,248,0.25)}
+  .frow.sup{background:rgba(52,211,153,0.04);border-radius:6px;padding:7px 10px;margin:1px -10px;border:1px solid rgba(52,211,153,0.18)}
+  .frow.res{background:rgba(56,189,248,0.04);border-radius:6px;padding:7px 10px;margin:1px -10px;border:1px solid rgba(56,189,248,0.18)}
+  .frow.ath{background:rgba(251,191,36,0.04);border-radius:6px;padding:7px 10px;margin:1px -10px;border:1px solid rgba(251,191,36,0.18)}
+  .flvl{font-family:'JetBrains Mono',monospace;font-size:11px;color:#6872a8;font-weight:600}
+  .frow.cours .flvl{color:var(--indigo);font-weight:700}
+  .frow.res .flvl{color:var(--blue)}
+  .frow.sup .flvl{color:var(--green)}
+  .frow.ath .flvl{color:var(--yellow)}
+  .fbw{background:rgba(255,255,255,0.04);border-radius:4px;height:7px}
+  .fb{height:7px;border-radius:4px}
+  .frow.cours .fb{background:var(--indigo)}
+  .frow.res .fb{background:rgba(56,189,248,0.4)}
+  .frow.sup .fb{background:rgba(52,211,153,0.4)}
+  .frow.ath .fb{background:rgba(251,191,36,0.3)}
+  .fb.n{background:rgba(129,140,248,0.15)}
+  .fp{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;color:var(--text);text-align:right}
+  .frow.cours .fp{color:var(--indigo);font-size:.95rem}
+  .frow.res .fp{color:var(--blue)}
+  .frow.sup .fp{color:var(--green)}
+  .frow.ath .fp{color:var(--yellow)}
+  .fnote{margin-top:12px;font-size:12.5px;color:var(--sub);padding:11px 14px;background:rgba(129,140,248,0.05);border-radius:8px;border-left:3px solid rgba(129,140,248,0.35);line-height:1.6}
+
+  /* PERSPECTIVES */
+  .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+  .pc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px}
+  .pc h4{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}
+  .pct{color:var(--red)}.pmt{color:var(--yellow)}.plt{color:var(--green)}
+  .pc .hor{font-size:10.5px;color:var(--sub);margin-bottom:12px}
+  .pc ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .pc ul li{font-size:13px;color:#6872a8;padding-left:14px;position:relative}
+  .pc ul li::before{content:'›';position:absolute;left:0;font-weight:700;color:var(--indigo)}
+
+  /* VERDICT */
+  .verdict{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px;margin-top:12px;position:relative;overflow:hidden}
+  .verdict::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--indigo),var(--green))}
+  .verdict h3{font-size:1rem;font-weight:700;color:var(--heading);margin-bottom:12px}
+  .verdict p{font-size:14px;color:#6872a8;line-height:1.75;margin-bottom:12px}
+  .conclu{background:rgba(251,191,36,0.07);border:1px solid rgba(251,191,36,0.2);border-radius:10px;padding:16px 20px;margin-top:18px;font-size:13.5px;color:#fde68a;line-height:1.7}
+  .conclu .clabel{color:var(--yellow);display:block;margin-bottom:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+  .conclu .cline{display:block;color:var(--heading);margin-bottom:6px;font-size:14px}
+  .sw{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+  .sb{width:72px;height:72px;border-radius:50%;border:3px solid var(--indigo);display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(129,140,248,0.08);flex-shrink:0}
+  .sb .sn{font-family:'JetBrains Mono',monospace;font-size:1.6rem;font-weight:700;color:var(--indigo);line-height:1}
+  .sb .sl{font-size:9px;color:var(--sub);text-transform:uppercase;letter-spacing:.06em}
+  .sd{font-size:13.5px;color:var(--sub)}
+  .sd strong{color:var(--heading);display:block;font-size:1rem;margin-bottom:3px}
+
+  footer{background:var(--surface);border-top:1px solid var(--border);margin-top:50px;padding:22px;font-size:11.5px;color:#4a5080;line-height:1.65}
+  @media(max-width:700px){
+    h1{font-size:2rem}
+    .kg,.cat-strip,.pl-grid,.pip-grid,.fib-cols,.pg{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="badge">🥜 Allergie pédiatrique · VIASKIN® Peanut · BLA S1 2026 IMMINENT · Tréso 229 M$ · Runway T2 2027 · Euronext + Nasdaq</div>
+  <h1>DBV <span>Technologies</span></h1>
+  <p class="hero-ct">Analyse CT / MT / LT — <strong>04/05/2026 14h43</strong> · PRT Temps Réel 14:41 · Résultats Q1 2026 publiés le 30/04/2026</p>
+  <p class="tagline">Société biopharmaceutique de stade avancé spécialisée dans les allergies alimentaires pédiatriques. Programme phare : VIASKIN® Peanut Patch — patch épicutané de désensibilisation à l'arachide. BLA H1 2026 (4-7 ans) imminent. Phase 3 positive Q4 2025. Cotée sur Euronext Paris ET Nasdaq (DBVT). 1 ADS = 5 actions ordinaires.</p>
+
+  <div class="course-line">
+    <span>3,393 €</span>
+    <span class="dn-b">▼ −6,53 %</span>
+    <span style="font-size:.85rem;color:var(--sub);font-family:'Exo 2',sans-serif;font-weight:400">DBV · Euronext Paris · ISIN FR0010417345 · Nasdaq : DBVT (~20,30$)</span>
+  </div>
+  <div class="hmeta">
+    <span>📅 <strong>04 mai 2026 — 14h43 · TR</strong></span>
+    <span>📊 RSI : <strong>52,69</strong> neutre · MACD : <strong>−0,207</strong> légèrement −</span>
+    <span>⚠️ <strong>1 ADS (Nasdaq) = 5 actions (Euronext)</strong></span>
+    <span>💹 Fib LT 61,8% (2,975€) ✅ · Q1 perte −6,53% réaction marché</span>
+  </div>
+
+  <!-- TRÉSO -->
+  <div class="treso-box">
+    <div>
+      <div class="tbig">229 M$</div>
+      <div class="tsub">Tréso 31/03/2026</div>
+    </div>
+    <div class="ttxt">
+      <strong>Trésorerie en hausse</strong> : 194 M$ (31/12/2025) → 229 M$ (31/03/2026) grâce à l'exercice des bons de souscription PIPE reçus en janvier 2026 (+94 M$ brut). <strong>Runway confirmé jusqu'au T2 2027</strong>. Malgré le burn Q1 de ~47,6 M$, la tréso progresse — signe que les warrants exercés ont plus que compensé la consommation.
+    </div>
+  </div>
+
+  <!-- ADS WARNING -->
+  <div class="ads-box">
+    ⚠️ <strong>Rappel cotation double :</strong> DBV Technologies est cotée sur <strong>Euronext Paris (DBV · €)</strong> et sur le <strong>Nasdaq (DBVT · $)</strong>. La parité est <strong>1 ADS = 5 actions ordinaires</strong> (depuis novembre 2024). Cours Nasdaq ~20,30$ ÷ 5 = ~4,06$ par action équivalente, soit ~3,73 € — cohérent avec le cours Euronext de 3,39 €. Le nombre d'actions ordinaires est d'environ <strong>450 M environ</strong> (post-PIPE 2025 + exercice warrants).
+  </div>
+
+  <div class="cat-strip">
+    <div class="cs r">
+      <div class="csl">🔴 BLA S1 2026 (4-7 ans)</div>
+      <div class="csv">IMMINENT</div>
+      <div class="css2">Catalyseur #1 · BLA 1-3 ans : H2 2026</div>
+    </div>
+    <div class="cs g">
+      <div class="csl">✅ Tréso 229 M$</div>
+      <div class="csv">Runway T2 2027</div>
+      <div class="css2">En hausse vs 194 M$ · Warrants jan. 2026</div>
+    </div>
+    <div class="cs y">
+      <div class="csl">🔬 Nouvelle étude</div>
+      <div class="csv">THRIVE 6-12 mois</div>
+      <div class="css2">Phase 2 · Nourrissons · Consommation ad lib</div>
+    </div>
+  </div>
+
+  <p class="npc" style="margin-top:14px">⚠️ NPC — Analyse personnelle. Pas un conseil en investissement. Biotech pré-approbation = risque binaire élevé. DYOR.</p>
+</header>
+
+<!-- ALERTES -->
+<section>
+  <div class="stitle">Alertes — Résultats Q1 2026 Publiés le 30/04/2026</div>
+
+  <div class="alert ag">
+    <span class="ico">💰</span>
+    <div><strong>Tréso 229 M$ au 31/03/2026 — En hausse vs 194 M$ fin 2025 — Runway T2 2027 confirmé</strong>
+    Contre-intuitivement, malgré une perte nette de 47,6 M$ au T1, la tréso progresse de 194 → 229 M$ (+35 M$) grâce à l'exercice quasi-total des bons de souscription (warrants) issus du PIPE de 2025, dont les produits de +94 M$ brut ont été encaissés en janvier 2026. C'est le signal financier le plus positif du communiqué : DBV a du cash pour fonctionner 14 mois supplémentaires sans lever à nouveau.</div>
+  </div>
+
+  <div class="alert ag">
+    <span class="ico">📋</span>
+    <div><strong>BLA (4-7 ans) confirmé pour le S1 2026 — Catalyseur réglementaire binaire IMMINENT</strong>
+    Le dépôt de la Biologics License Application (BLA) auprès de la FDA pour Viaskin Peanut chez les enfants de 4 à 7 ans est confirmé pour le premier semestre 2026 — c'est-à-dire dans les prochaines semaines. La BLA pour les tout-petits de 1 à 3 ans suivra au H2 2026. Ce dépôt de BLA constitue le premier grand catalyseur réglementaire depuis des années pour DBV Technologies — il marque le début du processus d'approbation, dont la durée standard est de 10-12 mois pour une revue prioritaire.</div>
+  </div>
+
+  <div class="alert ag">
+    <span class="ico">🧪</span>
+    <div><strong>Phase 3 (4-7 ans) POSITIVE — Alignement FDA Q1 2025 — Base solide pour la BLA</strong>
+    Les résultats de Phase 3 positifs publiés au T4 2025, combinés à l'alignement réglementaire obtenu avec la FDA au T1 2025 sur les données de sécurité requises, constituent la fondation du dossier BLA. La FDA a explicitement validé les données de sécurité requises en Q1 2025 — c'est un signal important qui réduit le risque de Complete Response Letter (CRL) sur le volet sécurité.</div>
+  </div>
+
+  <div class="alert ag">
+    <span class="ico">👶</span>
+    <div><strong>Nouvelle étude Phase 2 THRIVE — Nourrissons 6-12 mois — Consommation ad libitum d'arachides après 3 ans de traitement</strong>
+    DBV annonce une étude Phase 2 inédite, baptisée THRIVE, ciblant les nourrissons peanut-allergiques de 6 à 12 mois. Objectif révolutionnaire : atteindre la consommation libre et illimitée d'arachides après un minimum de 3 ans de traitement avec le patch Viaskin. Si elle réussit, cette étude ouvrirait le marché au plus jeune groupe d'âge et renforcerait le leadership de la technologie épicutanée EPIT, qui n'a pas d'équivalent approuvé à ce jour.</div>
+  </div>
+
+  <div class="alert aw">
+    <span class="ico">⚠️</span>
+    <div><strong>Perte nette Q1 2026 : −47,6 M$ (vs −27,1 M$ Q1 2025) — Montée en charge volontaire pré-commerciale · Pas une dérive</strong>
+    L'élargissement de la perte est délibéré et documenté : R&D +11,9 M$ (33,4 vs 21,5 M$ — études COMFORT Toddlers, VITESSE OLE, préparation BLA, constitution de stocks pré-commerciaux) + SG&A +4,9 M$ (10,5 vs 5,6 M$ — construction de l'infrastructure commerciale US). Invest Securities commente : "résultats sans surprise majeure, marqués par une montée en charge cohérente avec la phase actuelle." C'est la nature des biotechs pre-launch : le burn accélère avant les revenus.</div>
+  </div>
+
+  <div class="alert aw">
+    <span class="ico">📉</span>
+    <div><strong>Reaction marché −6,53% le 04/05 malgré tréso solide — Baisse "sans surprise" selon les analystes — RSI toujours neutre</strong>
+    La baisse de 6,53% reflète probablement deux facteurs : (1) la prise de bénéfice des investisseurs ayant anticipé les résultats, (2) la divergence de lecture entre le bilan (tréso +35 M$) et le compte de résultat (perte +20 M$). Invest Securities maintient sa position constructive. Le RSI à 52,69 (neutre) et la position au-dessus du Golden Ratio Fib LT (2,975 €) suggèrent que la structure technique n'est pas dégradée.</div>
+  </div>
+</section>
+
+<!-- KPI -->
+<section>
+  <div class="stitle">KPIs Clés — Q1 2026 + Données Marché 04/05/2026</div>
+  <div class="kg">
+    <div class="kpi"><div class="kl">Cours TR (14:41)</div><div class="kv">3,393 €</div><div class="kd kdn">▼ −6,53%</div><div class="ks">Euronext · DBVT ~20,30$</div></div>
+    <div class="kpi"><div class="kl">RSI(14)</div><div class="kv">52,69</div><div class="kd kn">Neutre</div><div class="ks">Structure haussière intacte</div></div>
+    <div class="kpi"><div class="kl">MACD ZéroLag</div><div class="kv">−0,207</div><div class="kd kdn">Légèrement −</div><div class="ks">À surveiller</div></div>
+    <div class="kpi"><div class="kl">Fib LT 61,8%</div><div class="kv">2,975 €</div><div class="kd ku">✅ Cours au-dessus</div><div class="ks">Support LT Golden Ratio</div></div>
+    <div class="kpi"><div class="kl">Fib CT 38,2%</div><div class="kv">3,245 €</div><div class="kd ku">✅ Cours proche</div><div class="ks">Support CT</div></div>
+    <div class="kpi"><div class="kl">Fib CT 50%</div><div class="kv">3,572 €</div><div class="kd ki">→ Résistance CT</div><div class="ks">+5,3% upside CT</div></div>
+    <div class="kpi"><div class="kl">Tréso 31/03/2026</div><div class="kv">229 M$</div><div class="kd ku">▲ vs 194 M$</div><div class="ks">Runway T2 2027</div></div>
+    <div class="kpi"><div class="kl">Perte nette Q1</div><div class="kv">−47,6 M$</div><div class="kd kdn">vs −27,1 M$ Q1 25</div><div class="ks">Montée en charge volontaire</div></div>
+    <div class="kpi"><div class="kl">R&D Q1 2026</div><div class="kv">33,4 M$</div><div class="kd kdn">▲ vs 21,5 M$</div><div class="ks">BLA-readiness + stocks</div></div>
+    <div class="kpi"><div class="kl">SG&A Q1 2026</div><div class="kv">10,5 M$</div><div class="kd kdn">▲ vs 5,6 M$</div><div class="ks">Infrastructure US commerciale</div></div>
+    <div class="kpi"><div class="kl">BLA S1 2026 (4-7)</div><div class="kv">IMMINENT</div><div class="kd kdn">🔴 Catalyseur #1</div><div class="ks">BLA 1-3 ans : H2 2026</div></div>
+    <div class="kpi"><div class="kl">1 ADS = 5 actions</div><div class="kv">Depuis nov. 2024</div><div class="kd kw">⚠️ Parité</div><div class="ks">DBVT ~20,30$ ÷ 5 = 4,06$/action</div></div>
+  </div>
+</section>
+
+<!-- P&L Q1 -->
+<section>
+  <div class="stitle">Compte de Résultat Q1 2026 — Chiffres Officiels</div>
+  <div class="pl-box">
+    <h3 style="color:var(--heading);font-size:1rem;font-weight:700;margin-bottom:6px">📊 Q1 2026 — Perte en hausse mais cohérente avec la phase pré-commerciale</h3>
+    <p style="color:#c7d2fe;font-size:13px;margin-bottom:4px">Board of Directors approval : 30 avril 2026 · Normes US GAAP</p>
+    <div class="pl-grid">
+      <div class="pk">
+        <div class="pkl">R&D Q1 2026</div>
+        <div class="pkv r">33,4 M$</div>
+        <div class="pks">+55% vs 21,5 M$ Q1 2025</div>
+      </div>
+      <div class="pk">
+        <div class="pkl">SG&A Q1 2026</div>
+        <div class="pkv r">10,5 M$</div>
+        <div class="pks">+88% vs 5,6 M$ Q1 2025</div>
+      </div>
+      <div class="pk">
+        <div class="pkl">Perte nette Q1</div>
+        <div class="pkv r">−47,6 M$</div>
+        <div class="pks">vs −27,1 M$ Q1 2025</div>
+      </div>
+      <div class="pk">
+        <div class="pkl">Perte / action</div>
+        <div class="pkv g">−0,11 $</div>
+        <div class="pks">vs −0,26 $ Q1 2025 ← amélioration !</div>
+      </div>
+    </div>
+    <div style="background:rgba(52,211,153,0.06);border:1px solid rgba(52,211,153,0.18);border-radius:8px;padding:12px 16px;font-size:13px;color:#a7f3d0;line-height:1.6">
+      <strong style="color:var(--green)">Signal positif masqué :</strong> Malgré la perte totale en hausse, la perte <em>par action</em> s'améliore fortement (−0,11 vs −0,26) car le nombre d'actions a massivement augmenté suite au PIPE 2025 et à l'exercice des warrants. La dilution dilue mécaniquement la perte par action. La société brûle ~47 M$/trimestre mais dispose de 229 M$ → environ 5 trimestres de runway supplémentaires au rythme actuel.
+    </div>
+  </div>
+</section>
+
+<!-- PIPELINE -->
+<section>
+  <div class="stitle">Pipeline Viaskin — Programmes en Cours</div>
+  <div class="pip-grid">
+    <div class="pp vp">
+      <h3>🥜 Viaskin Peanut — Programme Principal · 4 tranches d'âge</h3>
+      <ul>
+        <li>Phase 3 positive Q4 2025 (4-7 ans) ✅</li>
+        <li>Alignement FDA sécurité Q1 2025 ✅</li>
+        <li><strong style="color:var(--green)">BLA 4-7 ans : S1 2026 — IMMINENT 🔴</strong></li>
+        <li>BLA 1-3 ans (toddlers) : H2 2026</li>
+        <li>Étude COMFORT Toddlers : en cours</li>
+        <li>Extension VITESSE OLE : en cours</li>
+        <li>Phase 2 THRIVE (6-12 mois) : nouvelle lancée</li>
+        <li>Si approuvé : premier patch immunothérapie arachide FDA</li>
+      </ul>
+    </div>
+    <div class="pp vm">
+      <h3>🥛 Viaskin Milk + Autres · Pipeline secondaire</h3>
+      <ul>
+        <li>Viaskin Milk : Phase 1/2 (allergie lait de vache / EoE)</li>
+        <li>MAG1C (avec Nestlé Health Science) : test diagnostic CMPA</li>
+        <li>Programme maladie cœliaque : recherche précoce</li>
+        <li>Technologie EPIT (epicutaneous immunotherapy) = plateforme</li>
+        <li>Marché total arachide USA : 14,5 M+ personnes allergiques</li>
+        <li>Seul patch EPIT — pas d'OIT (oral immunotherapy) concurrent comparable</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FIBONACCI -->
+<section>
+  <div class="stitle">Analyse Technique — Double Fibonacci (1S · PRT)</div>
+  <div class="fw">
+    <h3>Deux Fibonacci tracés : LT (0,51→4,499) et CT (2,188→4,499) — Cours 3,393€ en zone intermédiaire CT</h3>
+    <p>Le cours est au-dessus du Golden Ratio Fib LT (2,975 €) ✅ — structure LT haussière intacte. Côté CT, il se situe entre le 38,2% (3,245€) et le 50% (3,572€). RSI 52,69 neutre. La baisse d'aujourd'hui est une prise de bénéfices post-résultats, pas un signal technique baissier.</p>
+
+    <div class="fib-cols">
+      <div>
+        <div class="fib-col-title">🔷 Fib LT (0,51€ = 0% → 4,499€ = 100%)</div>
+        <div class="frow ath"><div class="flvl">100% ATH CT</div><div class="fbw"><div class="fb" style="width:100%;background:rgba(251,191,36,0.3)"></div></div><div class="fp">4,499 €</div></div>
+        <div class="frow cours"><div class="flvl">↑ Cours</div><div class="fbw"><div class="fb" style="width:72.8%"></div></div><div class="fp">3,393 € ←</div></div>
+        <div class="frow sup"><div class="flvl">61,8% ✅ SUPPORT LT</div><div class="fbw"><div class="fb" style="width:61.8%;background:rgba(52,211,153,0.4)"></div></div><div class="fp">2,975 € ← Golden Ratio LT</div></div>
+        <div class="frow"><div class="flvl">50%</div><div class="fbw"><div class="fb n" style="width:50%"></div></div><div class="fp">2,505 €</div></div>
+        <div class="frow"><div class="flvl">38,2%</div><div class="fbw"><div class="fb n" style="width:38.2%"></div></div><div class="fp">2,034 €</div></div>
+        <div class="frow"><div class="flvl">23,6%</div><div class="fbw"><div class="fb n" style="width:23.6%"></div></div><div class="fp">1,451 €</div></div>
+        <div class="fnote" style="font-size:11.5px;margin-top:8px"><strong style="color:var(--green)">Support LT clé : 2,975 € (Golden Ratio)</strong> · cours au-dessus ✅</div>
+      </div>
+      <div>
+        <div class="fib-col-title">🔶 Fib CT (2,188€ = 0% → 4,499€ = 100%)</div>
+        <div class="frow ath"><div class="flvl">100% — ATH CT</div><div class="fbw"><div class="fb" style="width:100%;background:rgba(251,191,36,0.3)"></div></div><div class="fp">4,499 € · consensus</div></div>
+        <div class="frow res"><div class="flvl">61,8% — Résistance</div><div class="fbw"><div class="fb" style="width:61.8%;background:rgba(56,189,248,0.3)"></div></div><div class="fp">3,899 € ← cible CT</div></div>
+        <div class="frow res"><div class="flvl">50% — Résistance CT</div><div class="fbw"><div class="fb" style="width:50%;background:rgba(56,189,248,0.35)"></div></div><div class="fp">3,572 € ← +5,3%</div></div>
+        <div class="frow cours"><div class="flvl">↑ Cours</div><div class="fbw"><div class="fb" style="width:51.9%"></div></div><div class="fp">3,393 € ←</div></div>
+        <div class="frow sup"><div class="flvl">38,2% — Support CT</div><div class="fbw"><div class="fb" style="width:38.2%;background:rgba(52,211,153,0.4)"></div></div><div class="fp">3,245 € ← support</div></div>
+        <div class="frow sup"><div class="flvl">23,6%</div><div class="fbw"><div class="fb" style="width:23.6%;background:rgba(52,211,153,0.25)"></div></div><div class="fp">2,842 €</div></div>
+        <div class="frow"><div class="flvl">0% — Base CT</div><div class="fbw"><div class="fb n" style="width:1%"></div></div><div class="fp">2,188 €</div></div>
+        <div class="fnote" style="font-size:11.5px;margin-top:8px"><strong style="color:var(--green)">Support CT : 3,245 € (38,2%)</strong> · <strong style="color:var(--blue)">Résistances CT : 3,572 € (50%) → 3,899 € (61,8%)</strong></div>
+      </div>
+    </div>
+
+    <div style="background:rgba(251,191,36,0.06);border:1px solid rgba(251,191,36,0.2);border-radius:8px;padding:12px 16px;margin-top:14px;font-size:13px;color:#fde68a;line-height:1.6">
+      📊 <strong>Résumé niveaux :</strong> Support CT : 3,245 € (38,2% CT) · Support LT : 2,975 € (61,8% Fib LT · Golden Ratio) · Résistance CT : 3,572 € (+5,3%) → 3,899 € (61,8% CT = +14,9%) → 4,063 € (horizontal PRT rouge) → 4,499 € (100% Fib = cible max)
+    </div>
+  </div>
+</section>
+
+<!-- PERSPECTIVES -->
+<section>
+  <div class="stitle">Perspectives Court / Moyen / Long Terme</div>
+  <div class="pg">
+    <div class="pc">
+      <h4 class="pct">Court Terme</h4>
+      <div class="hor">1–8 semaines</div>
+      <ul>
+        <li>🔴 Dépôt BLA (4-7 ans) : IMMINENT S1 2026</li>
+        <li>Support CT : 3,245 € (38,2% Fib CT)</li>
+        <li>Résistance CT : 3,572 € (50% Fib CT)</li>
+        <li>RSI 52 · structure technique intacte</li>
+        <li>Annonce BLA déposé = catalyseur positif</li>
+        <li>Prise de bénéfices post-résultats = temporaire</li>
+      </ul>
+    </div>
+    <div class="pc">
+      <h4 class="pmt">Moyen Terme</h4>
+      <div class="hor">3–12 mois</div>
+      <ul>
+        <li>BLA 1-3 ans (toddlers) : H2 2026</li>
+        <li>FDA PDUFA date post-dépôt BLA (~10-12 mois)</li>
+        <li>Résultats COMFORT Toddlers</li>
+        <li>Démarrage THRIVE (nourrissons 6-12 mois)</li>
+        <li>Cibles MT : 3,899 € (61,8% CT) → 4,063 € (PRT)</li>
+        <li>Burn rate ~47 M$/T · Tréso 229 M$ = 5+ T</li>
+      </ul>
+    </div>
+    <div class="pc">
+      <h4 class="plt">Long Terme</h4>
+      <div class="hor">1–2 ans</div>
+      <ul>
+        <li>Approbation FDA Viaskin Peanut 4-7 ans</li>
+        <li>Lancement commercial USA · Premier brevet EPIT</li>
+        <li>Extension toddlers 1-3 ans post-BLA H2</li>
+        <li>Prescription ramp-up médecins allergologues</li>
+        <li>Marché USA : 14,5 M personnes éligibles</li>
+        <li>⚠️ CRL possible · FDA peut demander suppléments</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- VERDICT -->
+<section>
+  <div class="stitle">Mon Avis Personnel</div>
+  <div class="verdict">
+    <div class="sw">
+      <div class="sb">
+        <div class="sn">7</div>
+        <div class="sl">/10</div>
+      </div>
+      <div class="sd">
+        <strong>Biotech bien financée en phase de bascule commerciale · BLA imminent = catalyseur binaire majeur · Tréso 229 M$ rassurante · Phase 3 positive · Baisse d'aujourd'hui = prise de bénéfices sur résultats attendus, pas une dégradation fondamentale</strong>
+      </div>
+    </div>
+
+    <h3>La baisse d'aujourd'hui s'explique et ne remet pas en cause la thèse :</h3>
+    <p>Les résultats Q1 2026 publiés jeudi soir ne contiennent aucune mauvaise surprise sur le fond. La perte nette élargit de 27,1 → 47,6 M$ mais pour des raisons documentées et prévisibles : construction de l'infrastructure commerciale US (+4,9 M$ SG&A), préparation BLA et constitution de stocks pré-launch (+11,9 M$ R&D). Invest Securities l'a bien résumé : "sans surprise majeure, montée en charge cohérente." La vraie bonne nouvelle est la tréso qui progresse de 194 → 229 M$ grâce aux warrants exercés en janvier 2026 — DBV dispose de plus d'un an de runway. La baisse de 6,53% est une prise de bénéfices classique post-publication sur un titre qui avait fortement rebondi ces derniers mois (+220% sur 1 an selon les données historiques Boursorama).</p>
+
+    <h3 style="margin-top:14px">Le catalyseur absolu : le dépôt de la BLA pour les 4-7 ans :</h3>
+    <p>Le dossier DBV en 2026 se résume à une question : la FDA accordera-t-elle l'approbation ? Avec une Phase 3 positive, un alignement FDA obtenu sur les données de sécurité, et une BLA imminente, DBV a fait sa partie du travail. Le marché cible est considérable : 14,5 millions de personnes allergiques aux arachides aux USA éligibles. Si la FDA approuve, DBV sera le premier patch EPIT approuvé au monde — un premium de valorisation considérable. Si la FDA émet une CRL (lettre de réponse complète), le titre chuterait violemment. C'est le risque binaire classique du stade pre-approbation, qui ne peut être contourné que par une diversification du portefeuille.</p>
+
+    <div class="conclu">
+      <span class="clabel">⚡ Niveaux Techniques & Catalyseurs · ⚠️ 1 ADS (Nasdaq DBVT) = 5 actions (Euronext DBV)</span>
+      <span class="cline">COURS : 3,393 € · SUPPORT CT : 3,245 € (38,2% Fib CT) · SUPPORT LT : 2,975 € (61,8% Fib LT)</span>
+      <span class="cline">RÉSISTANCES : 3,572 € (50% CT · +5,3%) → 3,899 € (61,8% CT · +15%) → 4,063 € (PRT)</span>
+      <span style="color:#fde68a">
+        🔴 <strong style="color:var(--red)">Catalyseur #1 IMMINENT</strong> : Dépôt BLA Viaskin Peanut 4-7 ans · S1 2026 · Dans les semaines<br>
+        💰 <strong style="color:var(--green)">Tréso 229 M$</strong> · Runway T2 2027 · Burn ~47 M$/T · 5+ trimestres autonomie<br>
+        📅 <strong style="color:var(--yellow)">H2 2026</strong> : BLA toddlers 1-3 ans · Démarrage THRIVE (6-12 mois)<br>
+        📅 <strong style="color:var(--yellow)">~10-12 mois après BLA</strong> : PDUFA date → décision FDA → catalyseur binaire ±50%<br>
+        🎯 Support LT : 2,975 € (61,8% Fib LT = Golden Ratio) · Ne pas perdre ce niveau<br>
+        ⚠️ CRL FDA = risque principal · 1 ADS = 5 actions (Euronext) à garder en tête
+      </span>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div style="max-width:980px;margin:0 auto;padding:0 20px">
+    <strong style="color:#6872a8;font-size:12px">Sources documentées et vérifiées :</strong><br>
+    PRT 1S DBV (04/05/2026 14:41, Temps Réel) · RSI 52,69 · MACD −0,207 · Cours 3,393€ (−6,53%) · Fib LT : 0,51€ (0%) → 4,499€ (100%) · 61,8%=2,975€ · Fib CT : 2,188€ (0%) → 4,499€ (100%) · 38,2%=3,245€ · 50%=3,572€ · 61,8%=3,899€ · Horizontal PRT rouge : 4,063€ · Parité ADS : 1 ADS DBVT (Nasdaq) = 5 actions DBV (Euronext) depuis nov. 2024 · DBVT ~20,30$ au 04/05/2026 ·
+    <strong>Résultats Q1 2026 (30/04/2026) :</strong> R&D 33,4 M$ (vs 21,5 M$ Q1 2025) · SG&A 10,5 M$ (vs 5,6 M$) · Perte nette 47,6 M$ (vs 27,1 M$) · Perte/action −0,11$ (vs −0,26$) · Tréso 229 M$ au 31/03/2026 (vs 194 M$ 31/12/2025) · Exercice warrants PIPE +94 M$ brut janvier 2026 · Runway T2 2027 (dbv-technologies.com / biospace.com / stocktitan.net, 30/04-01/05/2026) ·
+    <strong>Milestones 2026 :</strong> Phase 3 positive Q4 2025 · Alignement FDA sécurité Q1 2025 · BLA 4-7 ans S1 2026 confirmé · BLA 1-3 ans H2 2026 · Étude Phase 2 THRIVE (nourrissons 6-12 mois) annoncée · COMFORT Toddlers en cours · VITESSE OLE en cours (dbv-technologies.com) ·
+    Invest Securities : "résultats sans surprise majeure, montée en charge cohérente" (abcbourse.com, 04/05/2026) · ISIN FR0010417345 · Châtillon, France + Warren NJ
+    <br><br>
+    <span style="color:#3a4060">Analyse réalisée le <strong style="color:#4a5080">04 mai 2026 à 14h43</strong> · NPC — Pas un conseil en investissement · DYOR · Biotech pré-approbation = risque binaire élevé · Performances passées ne préjugent pas des performances futures.</span>
+  </div>
+</footer>
+
+</body>
+</html>
