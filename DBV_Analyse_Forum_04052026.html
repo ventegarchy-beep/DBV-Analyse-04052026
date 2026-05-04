@@ -39,7 +39,30 @@
   .ttxt{font-size:13.5px;color:#a7f3d0;line-height:1.6}
   .ttxt strong{color:var(--green)}
 
-  /* STRIP CATALYSEURS */
+  /* FDA DÉSIGNATIONS — POINT FORT */
+  .fda-box{background:rgba(129,140,248,0.08);border:2px solid rgba(129,140,248,0.45);border-radius:14px;padding:20px 22px;margin-top:16px;position:relative;overflow:hidden}
+  .fda-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--indigo),var(--green),var(--yellow))}
+  .fda-box h2{color:var(--indigo);font-size:.95rem;font-weight:700;margin-bottom:14px}
+  .fda-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .fk{background:rgba(129,140,248,0.07);border:1px solid rgba(129,140,248,0.2);border-radius:10px;padding:12px;text-align:center}
+  .fkl{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+  .fkv{font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:700;color:var(--indigo)}
+  .fkv.g{color:var(--green)}.fkv.y{color:var(--yellow)}.fkv.r{color:var(--red)}
+  .fks{font-size:11px;color:#6872a8;margin-top:4px}
+
+  /* TIMELINE PDUFA */
+  .timeline-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:14px}
+  .tl-item{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid rgba(19,26,48,0.5)}
+  .tl-item:last-child{border-bottom:none}
+  .tl-date{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--sub);padding-top:2px}
+  .tl-content{font-size:13px;color:#6872a8;line-height:1.5}
+  .tl-content strong{color:var(--text)}
+  .tl-item.fire .tl-date{color:var(--red)}
+  .tl-item.good .tl-date{color:var(--green)}
+  .tl-item.warn .tl-date{color:var(--yellow)}
+  .tl-item.focus .tl-date{color:var(--indigo)}
+
+  /* STRIP */
   .cat-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
   .cs{border-radius:10px;padding:14px 16px;border:2px solid;text-align:center}
   .cs.r{background:rgba(248,113,113,0.08);border-color:rgba(248,113,113,0.4)}
@@ -51,8 +74,7 @@
   .cs.r .csv{color:var(--red)}.cs.g .csv{color:var(--green)}.cs.y .csv{color:var(--yellow)}
   .css2{font-size:11px;margin-top:4px;color:var(--sub)}
 
-  /* AVERTISSEMENT ADS */
-  .ads-box{background:rgba(251,191,36,0.07);border:1px solid rgba(251,191,36,0.3);border-radius:10px;padding:12px 16px;margin-top:14px;font-size:13px;color:#fde68a;line-height:1.6}
+  .ads-box{background:rgba(251,191,36,0.07);border:1px solid rgba(251,191,36,0.3);border-radius:10px;padding:12px 16px;margin-top:12px;font-size:13px;color:#fde68a;line-height:1.6}
 
   section{margin-top:42px}
   .stitle{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--indigo);margin-bottom:16px;display:flex;align-items:center;gap:10px}
@@ -157,7 +179,7 @@
   footer{background:var(--surface);border-top:1px solid var(--border);margin-top:50px;padding:22px;font-size:11.5px;color:#4a5080;line-height:1.65}
   @media(max-width:700px){
     h1{font-size:2rem}
-    .kg,.cat-strip,.pl-grid,.pip-grid,.fib-cols,.pg{grid-template-columns:repeat(2,1fr)}
+    .kg,.cat-strip,.pl-grid,.fda-grid,.pip-grid,.fib-cols,.pg{grid-template-columns:repeat(2,1fr)}
   }
 </style>
 </head>
@@ -166,7 +188,7 @@
 
 <!-- HERO -->
 <header class="hero">
-  <div class="badge">🥜 Allergie pédiatrique · VIASKIN® Peanut · BLA S1 2026 IMMINENT · Tréso 229 M$ · Runway T2 2027 · Euronext + Nasdaq</div>
+  <div class="badge">🥜 Allergie pédiatrique · VIASKIN® Peanut · BLA S1 2026 IMMINENT · Breakthrough + Fast Track + Priority Review · PDUFA ~6 mois · Tréso 229 M$</div>
   <h1>DBV <span>Technologies</span></h1>
   <p class="hero-ct">Analyse CT / MT / LT — <strong>04/05/2026 14h43</strong> · PRT Temps Réel 14:41 · Résultats Q1 2026 publiés le 30/04/2026</p>
   <p class="tagline">Société biopharmaceutique de stade avancé spécialisée dans les allergies alimentaires pédiatriques. Programme phare : VIASKIN® Peanut Patch — patch épicutané de désensibilisation à l'arachide. BLA H1 2026 (4-7 ans) imminent. Phase 3 positive Q4 2025. Cotée sur Euronext Paris ET Nasdaq (DBVT). 1 ADS = 5 actions ordinaires.</p>
@@ -180,7 +202,7 @@
     <span>📅 <strong>04 mai 2026 — 14h43 · TR</strong></span>
     <span>📊 RSI : <strong>52,69</strong> neutre · MACD : <strong>−0,207</strong> légèrement −</span>
     <span>⚠️ <strong>1 ADS (Nasdaq) = 5 actions (Euronext)</strong></span>
-    <span>💹 Fib LT 61,8% (2,975€) ✅ · Q1 perte −6,53% réaction marché</span>
+    <span>💹 Fib LT 61,8% (2,975€) ✅ tenu · PDUFA ~fin 2026 si PR accordée</span>
   </div>
 
   <!-- TRÉSO -->
@@ -190,35 +212,97 @@
       <div class="tsub">Tréso 31/03/2026</div>
     </div>
     <div class="ttxt">
-      <strong>Trésorerie en hausse</strong> : 194 M$ (31/12/2025) → 229 M$ (31/03/2026) grâce à l'exercice des bons de souscription PIPE reçus en janvier 2026 (+94 M$ brut). <strong>Runway confirmé jusqu'au T2 2027</strong>. Malgré le burn Q1 de ~47,6 M$, la tréso progresse — signe que les warrants exercés ont plus que compensé la consommation.
+      <strong>Trésorerie en hausse</strong> : 194 M$ (31/12/2025) → 229 M$ (31/03/2026) grâce à l'exercice des warrants PIPE de janvier 2026 (+94 M$ brut). <strong>Runway confirmé jusqu'au T2 2027</strong>. Malgré le burn Q1 de 47,6 M$, la tréso progresse — les warrants ont surcompensé la consommation trimestrielle.
+    </div>
+  </div>
+
+  <!-- FDA DÉSIGNATIONS -->
+  <div class="fda-box">
+    <h2>🏛️ Désignations FDA — Un arsenal réglementaire exceptionnel</h2>
+    <div class="fda-grid">
+      <div class="fk">
+        <div class="fkl">Fast Track</div>
+        <div class="fkv g">✅ 2012</div>
+        <div class="fks">Accordé · Revue continue · Rolling review</div>
+      </div>
+      <div class="fk">
+        <div class="fkl">Breakthrough Therapy</div>
+        <div class="fkv g">✅ 2015</div>
+        <div class="fks">Accordé · Interactions FDA rapprochées · Plus haute désignation possible</div>
+      </div>
+      <div class="fk">
+        <div class="fkl">Priority Review (4-7 ans)</div>
+        <div class="fkv y">Demandée</div>
+        <div class="fks">Très probable avec BTD · PDUFA réduit à ~6 mois</div>
+      </div>
+      <div class="fk">
+        <div class="fkl">Accelerated Approval (1-3 ans)</div>
+        <div class="fkv g">✅ Alignement FDA</div>
+        <div class="fks">Pathway accel. confirmé · Endpoint intermédiaire validé</div>
+      </div>
+    </div>
+    <div style="background:rgba(129,140,248,0.07);border-radius:8px;padding:12px 16px;margin-top:10px;font-size:13px;color:#c7d2fe;line-height:1.6">
+      💡 <strong style="color:var(--indigo)">Impact sur la timeline :</strong> La Priority Review réduit le délai d'examen FDA de ~12 mois (revue standard) à <strong style="color:var(--yellow)">~6 mois</strong>. Avec la Breakthrough Therapy Designation, la FDA s'engage à une revue prioritaire et des échanges intensifs avec l'équipe. Si la Priority Review est accordée sur le BLA (4-7 ans), la décision FDA pourrait tomber <strong style="color:var(--yellow)">dès fin 2026 / début 2027</strong>.
     </div>
   </div>
 
   <!-- ADS WARNING -->
   <div class="ads-box">
-    ⚠️ <strong>Rappel cotation double :</strong> DBV Technologies est cotée sur <strong>Euronext Paris (DBV · €)</strong> et sur le <strong>Nasdaq (DBVT · $)</strong>. La parité est <strong>1 ADS = 5 actions ordinaires</strong> (depuis novembre 2024). Cours Nasdaq ~20,30$ ÷ 5 = ~4,06$ par action équivalente, soit ~3,73 € — cohérent avec le cours Euronext de 3,39 €. Le nombre d'actions ordinaires est d'environ <strong>450 M environ</strong> (post-PIPE 2025 + exercice warrants).
+    ⚠️ <strong>Rappel parité ADS :</strong> DBV Technologies est cotée sur <strong>Euronext Paris (DBV · €)</strong> et sur le <strong>Nasdaq (DBVT · $)</strong>. La parité est <strong>1 ADS = 5 actions ordinaires</strong> (depuis novembre 2024). Cours Nasdaq ~20,30$ ÷ 5 = ~4,06$ par action équivalente, soit ~3,73€ — légèrement au-dessus du cours Euronext de 3,39€ (écart de change + timing).
   </div>
 
   <div class="cat-strip">
     <div class="cs r">
       <div class="csl">🔴 BLA S1 2026 (4-7 ans)</div>
-      <div class="csv">IMMINENT</div>
-      <div class="css2">Catalyseur #1 · BLA 1-3 ans : H2 2026</div>
+      <div class="csv">Avant 30 juin 2026</div>
+      <div class="css2">CEO : "by June 30" · BLA 1-3 ans : H2 2026</div>
     </div>
     <div class="cs g">
       <div class="csl">✅ Tréso 229 M$</div>
       <div class="csv">Runway T2 2027</div>
-      <div class="css2">En hausse vs 194 M$ · Warrants jan. 2026</div>
+      <div class="css2">En hausse · Warrants jan. 2026 · 5+ trimestres</div>
     </div>
     <div class="cs y">
-      <div class="csl">🔬 Nouvelle étude</div>
-      <div class="csv">THRIVE 6-12 mois</div>
-      <div class="css2">Phase 2 · Nourrissons · Consommation ad lib</div>
+      <div class="csl">🏛️ PDUFA estimé</div>
+      <div class="csv">Fin 2026 / début 2027</div>
+      <div class="css2">Si Priority Review accordée · ~6 mois post-dépôt</div>
     </div>
   </div>
 
   <p class="npc" style="margin-top:14px">⚠️ NPC — Analyse personnelle. Pas un conseil en investissement. Biotech pré-approbation = risque binaire élevé. DYOR.</p>
 </header>
+
+<!-- TIMELINE PDUFA -->
+<section>
+  <div class="stitle">Timeline Réglementaire — BLA → PDUFA</div>
+  <div class="timeline-box">
+    <h3 style="color:var(--heading);font-size:1rem;font-weight:700;margin-bottom:14px">📅 Chemin réglementaire attendu — Programme 4-7 ans (Viaskin Peanut)</h3>
+    <div class="tl-item fire">
+      <div class="tl-date">Avant 30/06/2026</div>
+      <div class="tl-content"><strong>🔴 Dépôt BLA FDA (4-7 ans)</strong> — CEO Tassé a confirmé "by June 30, 2026". Dossier supporté par la Phase 3 VITESSE + alignement FDA sur données sécurité Q1 2025.</div>
+    </div>
+    <div class="tl-item good">
+      <div class="tl-date">+60 jours ≈ sept. 2026</div>
+      <div class="tl-content"><strong>Acceptation/Refus du BLA par la FDA</strong> — La FDA dispose de 60 jours pour accepter formellement le dossier et fixer la PDUFA date. Refus rare si dossier complet.</div>
+    </div>
+    <div class="tl-item warn">
+      <div class="tl-date">Simultané</div>
+      <div class="tl-content"><strong>Demande de Priority Review</strong> — DBV a confirmé son intention de la demander. Avec la Breakthrough Therapy Designation (2015), la demande est très bien fondée. Si accordée : PDUFA réduit à 6 mois.</div>
+    </div>
+    <div class="tl-item good">
+      <div class="tl-date">+6 mois si Priority Review</div>
+      <div class="tl-content"><strong style="color:var(--yellow)">🎯 PDUFA date estimée : fin 2026 / début 2027</strong> · Décision FDA (approbation ou CRL). Si Priority Review non accordée (revue standard 12 mois) : PDUFA ~mi-2027.</div>
+    </div>
+    <div class="tl-item focus">
+      <div class="tl-date">H2 2026</div>
+      <div class="tl-content"><strong>Dépôt BLA FDA (1-3 ans / toddlers)</strong> — Via pathway d'Approbation Accélérée. Endpoint intermédiaire validé. Étude COMFORT Toddlers en cours. Confirmatory study post-marketing requise.</div>
+    </div>
+    <div class="tl-item good">
+      <div class="tl-date">Si approuvé</div>
+      <div class="tl-content"><strong style="color:var(--green)">Premier patch EPIT approuvé au monde · Lancement commercial USA · 14,5 M+ personnes éligibles aux USA</strong></div>
+    </div>
+  </div>
+</section>
 
 <!-- ALERTES -->
 <section>
@@ -227,37 +311,37 @@
   <div class="alert ag">
     <span class="ico">💰</span>
     <div><strong>Tréso 229 M$ au 31/03/2026 — En hausse vs 194 M$ fin 2025 — Runway T2 2027 confirmé</strong>
-    Contre-intuitivement, malgré une perte nette de 47,6 M$ au T1, la tréso progresse de 194 → 229 M$ (+35 M$) grâce à l'exercice quasi-total des bons de souscription (warrants) issus du PIPE de 2025, dont les produits de +94 M$ brut ont été encaissés en janvier 2026. C'est le signal financier le plus positif du communiqué : DBV a du cash pour fonctionner 14 mois supplémentaires sans lever à nouveau.</div>
+    Malgré une perte nette de 47,6 M$ au T1, la tréso progresse de 194 → 229 M$ (+35 M$) grâce à l'exercice des warrants PIPE encaissés en janvier 2026 (+94 M$ brut). DBV a largement les moyens de financer l'ensemble du processus BLA, les interactions avec la FDA, et le début de la commercialisation sans lever de fonds supplémentaire jusqu'au T2 2027.</div>
   </div>
 
   <div class="alert ag">
     <span class="ico">📋</span>
-    <div><strong>BLA (4-7 ans) confirmé pour le S1 2026 — Catalyseur réglementaire binaire IMMINENT</strong>
-    Le dépôt de la Biologics License Application (BLA) auprès de la FDA pour Viaskin Peanut chez les enfants de 4 à 7 ans est confirmé pour le premier semestre 2026 — c'est-à-dire dans les prochaines semaines. La BLA pour les tout-petits de 1 à 3 ans suivra au H2 2026. Ce dépôt de BLA constitue le premier grand catalyseur réglementaire depuis des années pour DBV Technologies — il marque le début du processus d'approbation, dont la durée standard est de 10-12 mois pour une revue prioritaire.</div>
+    <div><strong>BLA (4-7 ans) confirmé avant le 30 juin 2026 — Catalyseur réglementaire IMMINENT — Priority Review demandée</strong>
+    Le CEO a précisé en février 2026 à une conférence investisseurs que le dépôt de la BLA est ciblé "by June 30." DBV demande simultanément la Priority Review. Avec la Breakthrough Therapy Designation obtenue en 2015, DBV a les meilleures chances d'obtenir cette désignation qui ramènerait le délai PDUFA à ~6 mois — soit une décision FDA potentiellement avant fin 2026.</div>
   </div>
 
   <div class="alert ag">
     <span class="ico">🧪</span>
-    <div><strong>Phase 3 (4-7 ans) POSITIVE — Alignement FDA Q1 2025 — Base solide pour la BLA</strong>
-    Les résultats de Phase 3 positifs publiés au T4 2025, combinés à l'alignement réglementaire obtenu avec la FDA au T1 2025 sur les données de sécurité requises, constituent la fondation du dossier BLA. La FDA a explicitement validé les données de sécurité requises en Q1 2025 — c'est un signal important qui réduit le risque de Complete Response Letter (CRL) sur le volet sécurité.</div>
+    <div><strong>Phase 3 VITESSE positive (4-7 ans) + Alignement FDA sécurité Q1 2025 · Base BLA solide · Le plus grand essai en immunothérapie alimentaire jamais conduit</strong>
+    Résultats Phase 3 VITESSE positifs annoncés le 16 décembre 2025 — endpoint primaire atteint statistiquement. La FDA a validé les données de sécurité requises dès Q1 2025. Le CEO décrit VITESSE comme "le plus grand essai clinique en immunothérapie alimentaire jamais conduit." La combinaison Phase 3 positive + alignement FDA préalable réduit considérablement le risque de CRL sur ces deux volets.</div>
   </div>
 
   <div class="alert ag">
     <span class="ico">👶</span>
-    <div><strong>Nouvelle étude Phase 2 THRIVE — Nourrissons 6-12 mois — Consommation ad libitum d'arachides après 3 ans de traitement</strong>
-    DBV annonce une étude Phase 2 inédite, baptisée THRIVE, ciblant les nourrissons peanut-allergiques de 6 à 12 mois. Objectif révolutionnaire : atteindre la consommation libre et illimitée d'arachides après un minimum de 3 ans de traitement avec le patch Viaskin. Si elle réussit, cette étude ouvrirait le marché au plus jeune groupe d'âge et renforcerait le leadership de la technologie épicutanée EPIT, qui n'a pas d'équivalent approuvé à ce jour.</div>
+    <div><strong>Toddlers (1-3 ans) — Approbation Accélérée alignée FDA · BLA H2 2026 · Nouvelle étude THRIVE nourrissons 6-12 mois</strong>
+    Pour les toddlers, la FDA a confirmé le pathway d'Approbation Accélérée en décembre 2024 — l'endpoint intermédiaire (données EPITOPE Phase 3) est validé comme critère d'approbation. BLA toddlers prévu H2 2026. Par ailleurs, DBV annonce l'étude Phase 2 THRIVE ciblant les nourrissons de 6-12 mois pour atteindre la consommation libre d'arachides après 3 ans de traitement.</div>
   </div>
 
   <div class="alert aw">
     <span class="ico">⚠️</span>
-    <div><strong>Perte nette Q1 2026 : −47,6 M$ (vs −27,1 M$ Q1 2025) — Montée en charge volontaire pré-commerciale · Pas une dérive</strong>
-    L'élargissement de la perte est délibéré et documenté : R&D +11,9 M$ (33,4 vs 21,5 M$ — études COMFORT Toddlers, VITESSE OLE, préparation BLA, constitution de stocks pré-commerciaux) + SG&A +4,9 M$ (10,5 vs 5,6 M$ — construction de l'infrastructure commerciale US). Invest Securities commente : "résultats sans surprise majeure, marqués par une montée en charge cohérente avec la phase actuelle." C'est la nature des biotechs pre-launch : le burn accélère avant les revenus.</div>
+    <div><strong>Perte nette Q1 2026 : −47,6 M$ — Montée en charge volontaire et documentée — Perte par action en amélioration</strong>
+    L'élargissement est délibéré : R&D +11,9 M$ (BLA-readiness, stocks pré-commerciaux, études COMFORT + VITESSE OLE) + SG&A +4,9 M$ (infrastructure commerciale US). La perte par action s'améliore de −0,26$ à −0,11$ — le PIPE 2025 a significativement élargi la base actionnariale. Invest Securities : "résultats sans surprise majeure, montée en charge cohérente."</div>
   </div>
 
-  <div class="alert aw">
-    <span class="ico">📉</span>
-    <div><strong>Reaction marché −6,53% le 04/05 malgré tréso solide — Baisse "sans surprise" selon les analystes — RSI toujours neutre</strong>
-    La baisse de 6,53% reflète probablement deux facteurs : (1) la prise de bénéfice des investisseurs ayant anticipé les résultats, (2) la divergence de lecture entre le bilan (tréso +35 M$) et le compte de résultat (perte +20 M$). Invest Securities maintient sa position constructive. Le RSI à 52,69 (neutre) et la position au-dessus du Golden Ratio Fib LT (2,975 €) suggèrent que la structure technique n'est pas dégradée.</div>
+  <div class="alert ar">
+    <span class="ico">⚠️</span>
+    <div><strong>Risque principal : CRL (Complete Response Letter) · Historique 2020 (refus sur la colle du patch) · Aujourd'hui résolu — mais risque non nul</strong>
+    Le premier BLA de DBV avait été refusé en août 2020 pour des problèmes d'adhérence du patch à la peau — un problème d'ordre technique/CMC. DBV a depuis reformulé le patch commercial, qui a été utilisé sur 304 sujets avec 234 695 patient-jours sans différence d'efficacité/sécurité vs le patch clinique. Ce risque est très atténué mais une CRL reste le scénario baissier principal. Une CRL entraînerait une chute violente du cours.</div>
   </div>
 </section>
 
@@ -267,79 +351,79 @@
   <div class="kg">
     <div class="kpi"><div class="kl">Cours TR (14:41)</div><div class="kv">3,393 €</div><div class="kd kdn">▼ −6,53%</div><div class="ks">Euronext · DBVT ~20,30$</div></div>
     <div class="kpi"><div class="kl">RSI(14)</div><div class="kv">52,69</div><div class="kd kn">Neutre</div><div class="ks">Structure haussière intacte</div></div>
-    <div class="kpi"><div class="kl">MACD ZéroLag</div><div class="kv">−0,207</div><div class="kd kdn">Légèrement −</div><div class="ks">À surveiller</div></div>
-    <div class="kpi"><div class="kl">Fib LT 61,8%</div><div class="kv">2,975 €</div><div class="kd ku">✅ Cours au-dessus</div><div class="ks">Support LT Golden Ratio</div></div>
-    <div class="kpi"><div class="kl">Fib CT 38,2%</div><div class="kv">3,245 €</div><div class="kd ku">✅ Cours proche</div><div class="ks">Support CT</div></div>
-    <div class="kpi"><div class="kl">Fib CT 50%</div><div class="kv">3,572 €</div><div class="kd ki">→ Résistance CT</div><div class="ks">+5,3% upside CT</div></div>
     <div class="kpi"><div class="kl">Tréso 31/03/2026</div><div class="kv">229 M$</div><div class="kd ku">▲ vs 194 M$</div><div class="ks">Runway T2 2027</div></div>
-    <div class="kpi"><div class="kl">Perte nette Q1</div><div class="kv">−47,6 M$</div><div class="kd kdn">vs −27,1 M$ Q1 25</div><div class="ks">Montée en charge volontaire</div></div>
-    <div class="kpi"><div class="kl">R&D Q1 2026</div><div class="kv">33,4 M$</div><div class="kd kdn">▲ vs 21,5 M$</div><div class="ks">BLA-readiness + stocks</div></div>
-    <div class="kpi"><div class="kl">SG&A Q1 2026</div><div class="kv">10,5 M$</div><div class="kd kdn">▲ vs 5,6 M$</div><div class="ks">Infrastructure US commerciale</div></div>
-    <div class="kpi"><div class="kl">BLA S1 2026 (4-7)</div><div class="kv">IMMINENT</div><div class="kd kdn">🔴 Catalyseur #1</div><div class="ks">BLA 1-3 ans : H2 2026</div></div>
-    <div class="kpi"><div class="kl">1 ADS = 5 actions</div><div class="kv">Depuis nov. 2024</div><div class="kd kw">⚠️ Parité</div><div class="ks">DBVT ~20,30$ ÷ 5 = 4,06$/action</div></div>
+    <div class="kpi"><div class="kl">BLA 4-7 ans</div><div class="kv">≤ 30 juin 26</div><div class="kd kdn">🔴 Imminent</div><div class="ks">CEO confirmé fév. 2026</div></div>
+    <div class="kpi"><div class="kl">Fast Track</div><div class="kv">✅ 2012</div><div class="kd ku">Accordé</div><div class="ks">Rolling review FDA</div></div>
+    <div class="kpi"><div class="kl">Breakthrough Therapy</div><div class="kv">✅ 2015</div><div class="kd ku">Accordé</div><div class="ks">Plus haute désignation</div></div>
+    <div class="kpi"><div class="kl">Priority Review</div><div class="kv">Demandée</div><div class="kd kw">PDUFA ~6 mois</div><div class="ks">Si accordée : décision fin 2026</div></div>
+    <div class="kpi"><div class="kl">Perte nette Q1</div><div class="kv">−47,6 M$</div><div class="kd kdn">Montée pré-com.</div><div class="ks">vs −27,1 M$ Q1 2025</div></div>
+    <div class="kpi"><div class="kl">Perte / action</div><div class="kv">−0,11 $</div><div class="kd ku">▲ améliore</div><div class="ks">vs −0,26$ · PIPE dilutif</div></div>
+    <div class="kpi"><div class="kl">Fib LT 61,8%</div><div class="kv">2,975 €</div><div class="kd ku">✅ Support LT</div><div class="ks">Golden Ratio tenu</div></div>
+    <div class="kpi"><div class="kl">Fib CT 50%</div><div class="kv">3,572 €</div><div class="kd ki">→ Résistance CT</div><div class="ks">+5,3%</div></div>
+    <div class="kpi"><div class="kl">1 ADS = 5 actions</div><div class="kv">Depuis nov. 24</div><div class="kd kw">⚠️ Parité</div><div class="ks">DBVT 20,30$ ÷ 5</div></div>
   </div>
 </section>
 
 <!-- P&L Q1 -->
 <section>
-  <div class="stitle">Compte de Résultat Q1 2026 — Chiffres Officiels</div>
+  <div class="stitle">Compte de Résultat Q1 2026 — Normes US GAAP · Board approuvé 30/04/2026</div>
   <div class="pl-box">
-    <h3 style="color:var(--heading);font-size:1rem;font-weight:700;margin-bottom:6px">📊 Q1 2026 — Perte en hausse mais cohérente avec la phase pré-commerciale</h3>
-    <p style="color:#c7d2fe;font-size:13px;margin-bottom:4px">Board of Directors approval : 30 avril 2026 · Normes US GAAP</p>
     <div class="pl-grid">
       <div class="pk">
         <div class="pkl">R&D Q1 2026</div>
         <div class="pkv r">33,4 M$</div>
-        <div class="pks">+55% vs 21,5 M$ Q1 2025</div>
+        <div class="pks">+55% vs 21,5 M$ Q1 2025 · BLA + stocks</div>
       </div>
       <div class="pk">
         <div class="pkl">SG&A Q1 2026</div>
         <div class="pkv r">10,5 M$</div>
-        <div class="pks">+88% vs 5,6 M$ Q1 2025</div>
+        <div class="pks">+88% vs 5,6 M$ · Infra. US</div>
       </div>
       <div class="pk">
         <div class="pkl">Perte nette Q1</div>
         <div class="pkv r">−47,6 M$</div>
-        <div class="pks">vs −27,1 M$ Q1 2025</div>
+        <div class="pks">vs −27,1 M$ · Montée volontaire</div>
       </div>
       <div class="pk">
         <div class="pkl">Perte / action</div>
         <div class="pkv g">−0,11 $</div>
-        <div class="pks">vs −0,26 $ Q1 2025 ← amélioration !</div>
+        <div class="pks">vs −0,26$ ← améliore · dilution PIPE</div>
       </div>
     </div>
     <div style="background:rgba(52,211,153,0.06);border:1px solid rgba(52,211,153,0.18);border-radius:8px;padding:12px 16px;font-size:13px;color:#a7f3d0;line-height:1.6">
-      <strong style="color:var(--green)">Signal positif masqué :</strong> Malgré la perte totale en hausse, la perte <em>par action</em> s'améliore fortement (−0,11 vs −0,26) car le nombre d'actions a massivement augmenté suite au PIPE 2025 et à l'exercice des warrants. La dilution dilue mécaniquement la perte par action. La société brûle ~47 M$/trimestre mais dispose de 229 M$ → environ 5 trimestres de runway supplémentaires au rythme actuel.
+      <strong style="color:var(--green)">Signal masqué :</strong> Tréso qui monte (194→229 M$) malgré le burn = les 94 M$ de warrants exercés en janvier compensent largement. Burn rate ~47 M$/T · Tréso 229 M$ = <strong>4-5 trimestres de runway supplémentaires</strong> au rythme actuel, avec le T2 2027 comme horizon officiel.
     </div>
   </div>
 </section>
 
 <!-- PIPELINE -->
 <section>
-  <div class="stitle">Pipeline Viaskin — Programmes en Cours</div>
+  <div class="stitle">Pipeline — Viaskin Peanut · 4 groupes d'âge · 2 BLAs imminentes</div>
   <div class="pip-grid">
     <div class="pp vp">
-      <h3>🥜 Viaskin Peanut — Programme Principal · 4 tranches d'âge</h3>
+      <h3>🥜 Viaskin Peanut 4-7 ans — Programme Principal · BLA avant 30/06</h3>
       <ul>
-        <li>Phase 3 positive Q4 2025 (4-7 ans) ✅</li>
+        <li>Phase 3 VITESSE positive 16/12/2025 ✅</li>
         <li>Alignement FDA sécurité Q1 2025 ✅</li>
-        <li><strong style="color:var(--green)">BLA 4-7 ans : S1 2026 — IMMINENT 🔴</strong></li>
-        <li>BLA 1-3 ans (toddlers) : H2 2026</li>
-        <li>Étude COMFORT Toddlers : en cours</li>
+        <li>Patch commercial validé : 304 sujets · 234 695 patient-jours ✅</li>
+        <li><strong style="color:var(--red)">BLA avant 30 juin 2026 · Priority Review demandée</strong></li>
+        <li>Fast Track (2012) + Breakthrough Therapy (2015) ✅</li>
+        <li>PDUFA ~6 mois si PR accordée → fin 2026/début 2027</li>
         <li>Extension VITESSE OLE : en cours</li>
-        <li>Phase 2 THRIVE (6-12 mois) : nouvelle lancée</li>
-        <li>Si approuvé : premier patch immunothérapie arachide FDA</li>
+        <li>Si approuvé : premier patch EPIT FDA · marché 14,5 M USA</li>
       </ul>
     </div>
     <div class="pp vm">
-      <h3>🥛 Viaskin Milk + Autres · Pipeline secondaire</h3>
+      <h3>🥜 Viaskin Peanut 1-3 ans · Toddlers · + Nourrissons + Autres</h3>
       <ul>
-        <li>Viaskin Milk : Phase 1/2 (allergie lait de vache / EoE)</li>
-        <li>MAG1C (avec Nestlé Health Science) : test diagnostic CMPA</li>
+        <li>Approbation Accélérée alignée FDA déc. 2024 ✅</li>
+        <li>COMFORT Toddlers Phase 3 en cours</li>
+        <li>BLA toddlers : H2 2026</li>
+        <li>Étude confirmatory post-marketing requise (DBPCFC)</li>
+        <li>Phase 2 THRIVE (6-12 mois) annoncée · consommation ad lib</li>
+        <li>Viaskin Milk : Phase 1/2 allergie lait/EoE</li>
+        <li>MAG1C : test diagnostic CMPA (Nestlé Health Science)</li>
         <li>Programme maladie cœliaque : recherche précoce</li>
-        <li>Technologie EPIT (epicutaneous immunotherapy) = plateforme</li>
-        <li>Marché total arachide USA : 14,5 M+ personnes allergiques</li>
-        <li>Seul patch EPIT — pas d'OIT (oral immunotherapy) concurrent comparable</li>
       </ul>
     </div>
   </div>
@@ -349,35 +433,29 @@
 <section>
   <div class="stitle">Analyse Technique — Double Fibonacci (1S · PRT)</div>
   <div class="fw">
-    <h3>Deux Fibonacci tracés : LT (0,51→4,499) et CT (2,188→4,499) — Cours 3,393€ en zone intermédiaire CT</h3>
-    <p>Le cours est au-dessus du Golden Ratio Fib LT (2,975 €) ✅ — structure LT haussière intacte. Côté CT, il se situe entre le 38,2% (3,245€) et le 50% (3,572€). RSI 52,69 neutre. La baisse d'aujourd'hui est une prise de bénéfices post-résultats, pas un signal technique baissier.</p>
-
+    <h3>Fib LT (0,51→4,499) et CT (2,188→4,499) — Cours 3,393€ · Support LT 61,8% (2,975€) ✅ tenu</h3>
+    <p>Le cours est au-dessus du Golden Ratio Fib LT (2,975€) ✅ — structure LT haussière intacte. Côté CT, il se situe entre 38,2% (3,245€) et 50% (3,572€). La baisse d'aujourd'hui est une prise de bénéfices post-résultats, pas une dégradation de structure.</p>
     <div class="fib-cols">
       <div>
         <div class="fib-col-title">🔷 Fib LT (0,51€ = 0% → 4,499€ = 100%)</div>
-        <div class="frow ath"><div class="flvl">100% ATH CT</div><div class="fbw"><div class="fb" style="width:100%;background:rgba(251,191,36,0.3)"></div></div><div class="fp">4,499 €</div></div>
+        <div class="frow ath"><div class="flvl">100% Cible LT</div><div class="fbw"><div class="fb" style="width:100%;background:rgba(251,191,36,0.3)"></div></div><div class="fp">4,499 €</div></div>
         <div class="frow cours"><div class="flvl">↑ Cours</div><div class="fbw"><div class="fb" style="width:72.8%"></div></div><div class="fp">3,393 € ←</div></div>
-        <div class="frow sup"><div class="flvl">61,8% ✅ SUPPORT LT</div><div class="fbw"><div class="fb" style="width:61.8%;background:rgba(52,211,153,0.4)"></div></div><div class="fp">2,975 € ← Golden Ratio LT</div></div>
+        <div class="frow sup"><div class="flvl">61,8% ✅ SUPPORT LT</div><div class="fbw"><div class="fb" style="width:61.8%;background:rgba(52,211,153,0.4)"></div></div><div class="fp">2,975 € ← Golden Ratio</div></div>
         <div class="frow"><div class="flvl">50%</div><div class="fbw"><div class="fb n" style="width:50%"></div></div><div class="fp">2,505 €</div></div>
         <div class="frow"><div class="flvl">38,2%</div><div class="fbw"><div class="fb n" style="width:38.2%"></div></div><div class="fp">2,034 €</div></div>
-        <div class="frow"><div class="flvl">23,6%</div><div class="fbw"><div class="fb n" style="width:23.6%"></div></div><div class="fp">1,451 €</div></div>
-        <div class="fnote" style="font-size:11.5px;margin-top:8px"><strong style="color:var(--green)">Support LT clé : 2,975 € (Golden Ratio)</strong> · cours au-dessus ✅</div>
+        <div class="fnote" style="font-size:11.5px;margin-top:8px"><strong style="color:var(--green)">Support LT clé : 2,975 € (61,8% Fib LT = Golden Ratio)</strong> — tenu malgré la baisse de 6,53% ce jour ✅</div>
       </div>
       <div>
         <div class="fib-col-title">🔶 Fib CT (2,188€ = 0% → 4,499€ = 100%)</div>
-        <div class="frow ath"><div class="flvl">100% — ATH CT</div><div class="fbw"><div class="fb" style="width:100%;background:rgba(251,191,36,0.3)"></div></div><div class="fp">4,499 € · consensus</div></div>
-        <div class="frow res"><div class="flvl">61,8% — Résistance</div><div class="fbw"><div class="fb" style="width:61.8%;background:rgba(56,189,248,0.3)"></div></div><div class="fp">3,899 € ← cible CT</div></div>
-        <div class="frow res"><div class="flvl">50% — Résistance CT</div><div class="fbw"><div class="fb" style="width:50%;background:rgba(56,189,248,0.35)"></div></div><div class="fp">3,572 € ← +5,3%</div></div>
+        <div class="frow ath"><div class="flvl">100% ATH CT</div><div class="fbw"><div class="fb" style="width:100%;background:rgba(251,191,36,0.3)"></div></div><div class="fp">4,499 € · TP possible</div></div>
+        <div class="frow res"><div class="flvl">61,8% Résistance</div><div class="fbw"><div class="fb" style="width:61.8%;background:rgba(56,189,248,0.3)"></div></div><div class="fp">3,899 € ← +15%</div></div>
+        <div class="frow res"><div class="flvl">50% Résistance CT</div><div class="fbw"><div class="fb" style="width:50%;background:rgba(56,189,248,0.35)"></div></div><div class="fp">3,572 € ← +5,3%</div></div>
         <div class="frow cours"><div class="flvl">↑ Cours</div><div class="fbw"><div class="fb" style="width:51.9%"></div></div><div class="fp">3,393 € ←</div></div>
-        <div class="frow sup"><div class="flvl">38,2% — Support CT</div><div class="fbw"><div class="fb" style="width:38.2%;background:rgba(52,211,153,0.4)"></div></div><div class="fp">3,245 € ← support</div></div>
+        <div class="frow sup"><div class="flvl">38,2% Support CT</div><div class="fbw"><div class="fb" style="width:38.2%;background:rgba(52,211,153,0.4)"></div></div><div class="fp">3,245 € ← support CT</div></div>
         <div class="frow sup"><div class="flvl">23,6%</div><div class="fbw"><div class="fb" style="width:23.6%;background:rgba(52,211,153,0.25)"></div></div><div class="fp">2,842 €</div></div>
-        <div class="frow"><div class="flvl">0% — Base CT</div><div class="fbw"><div class="fb n" style="width:1%"></div></div><div class="fp">2,188 €</div></div>
-        <div class="fnote" style="font-size:11.5px;margin-top:8px"><strong style="color:var(--green)">Support CT : 3,245 € (38,2%)</strong> · <strong style="color:var(--blue)">Résistances CT : 3,572 € (50%) → 3,899 € (61,8%)</strong></div>
+        <div class="frow"><div class="flvl">0% Base CT</div><div class="fbw"><div class="fb n" style="width:1%"></div></div><div class="fp">2,188 €</div></div>
+        <div class="fnote" style="font-size:11.5px;margin-top:8px"><strong style="color:var(--green)">Support CT : 3,245 €</strong> · <strong style="color:var(--blue)">Résistances : 3,572 € (+5%) → 3,899 € (+15%) → 4,063 € (PRT)</strong></div>
       </div>
-    </div>
-
-    <div style="background:rgba(251,191,36,0.06);border:1px solid rgba(251,191,36,0.2);border-radius:8px;padding:12px 16px;margin-top:14px;font-size:13px;color:#fde68a;line-height:1.6">
-      📊 <strong>Résumé niveaux :</strong> Support CT : 3,245 € (38,2% CT) · Support LT : 2,975 € (61,8% Fib LT · Golden Ratio) · Résistance CT : 3,572 € (+5,3%) → 3,899 € (61,8% CT = +14,9%) → 4,063 € (horizontal PRT rouge) → 4,499 € (100% Fib = cible max)
     </div>
   </div>
 </section>
@@ -390,36 +468,36 @@
       <h4 class="pct">Court Terme</h4>
       <div class="hor">1–8 semaines</div>
       <ul>
-        <li>🔴 Dépôt BLA (4-7 ans) : IMMINENT S1 2026</li>
+        <li>🔴 Dépôt BLA avant 30 juin 2026</li>
+        <li>Annonce dépôt BLA = catalyseur positif CT</li>
         <li>Support CT : 3,245 € (38,2% Fib CT)</li>
-        <li>Résistance CT : 3,572 € (50% Fib CT)</li>
+        <li>Résistance CT : 3,572 € (50% · +5,3%)</li>
         <li>RSI 52 · structure technique intacte</li>
-        <li>Annonce BLA déposé = catalyseur positif</li>
-        <li>Prise de bénéfices post-résultats = temporaire</li>
+        <li>Prise de bénéfices Q1 = temporaire</li>
       </ul>
     </div>
     <div class="pc">
       <h4 class="pmt">Moyen Terme</h4>
-      <div class="hor">3–12 mois</div>
+      <div class="hor">3–8 mois</div>
       <ul>
+        <li>Acceptation BLA par FDA (~60 jours)</li>
+        <li>Priority Review décision · PDUFA date fixée</li>
         <li>BLA 1-3 ans (toddlers) : H2 2026</li>
-        <li>FDA PDUFA date post-dépôt BLA (~10-12 mois)</li>
-        <li>Résultats COMFORT Toddlers</li>
-        <li>Démarrage THRIVE (nourrissons 6-12 mois)</li>
-        <li>Cibles MT : 3,899 € (61,8% CT) → 4,063 € (PRT)</li>
-        <li>Burn rate ~47 M$/T · Tréso 229 M$ = 5+ T</li>
+        <li>Résultats COMFORT Toddlers Phase 3</li>
+        <li>Cibles MT : 3,899 € → 4,063 € (PRT)</li>
+        <li>Advisory Committee FDA possible</li>
       </ul>
     </div>
     <div class="pc">
       <h4 class="plt">Long Terme</h4>
-      <div class="hor">1–2 ans</div>
+      <div class="hor">6–18 mois</div>
       <ul>
-        <li>Approbation FDA Viaskin Peanut 4-7 ans</li>
-        <li>Lancement commercial USA · Premier brevet EPIT</li>
-        <li>Extension toddlers 1-3 ans post-BLA H2</li>
-        <li>Prescription ramp-up médecins allergologues</li>
-        <li>Marché USA : 14,5 M personnes éligibles</li>
-        <li>⚠️ CRL possible · FDA peut demander suppléments</li>
+        <li>PDUFA ~fin 2026/début 2027 (Priority Review)</li>
+        <li>Décision FDA : approbation ou CRL</li>
+        <li>Si approuvé : lancement commercial USA</li>
+        <li>Ramp-up médecins allergologues USA</li>
+        <li>14,5 M+ personnes éligibles · 1er patch EPIT</li>
+        <li>⚠️ CRL = risque principal · historique 2020</li>
       </ul>
     </div>
   </div>
@@ -435,27 +513,27 @@
         <div class="sl">/10</div>
       </div>
       <div class="sd">
-        <strong>Biotech bien financée en phase de bascule commerciale · BLA imminent = catalyseur binaire majeur · Tréso 229 M$ rassurante · Phase 3 positive · Baisse d'aujourd'hui = prise de bénéfices sur résultats attendus, pas une dégradation fondamentale</strong>
+        <strong>Dossier biotech bien préparé · Arsenal réglementaire exceptionnel (Fast Track + Breakthrough Therapy + Priority Review) · PDUFA potentiellement dès fin 2026 · Tréso 229 M$ solide · Risque binaire CRL à ne pas sous-estimer</strong>
       </div>
     </div>
 
-    <h3>La baisse d'aujourd'hui s'explique et ne remet pas en cause la thèse :</h3>
-    <p>Les résultats Q1 2026 publiés jeudi soir ne contiennent aucune mauvaise surprise sur le fond. La perte nette élargit de 27,1 → 47,6 M$ mais pour des raisons documentées et prévisibles : construction de l'infrastructure commerciale US (+4,9 M$ SG&A), préparation BLA et constitution de stocks pré-launch (+11,9 M$ R&D). Invest Securities l'a bien résumé : "sans surprise majeure, montée en charge cohérente." La vraie bonne nouvelle est la tréso qui progresse de 194 → 229 M$ grâce aux warrants exercés en janvier 2026 — DBV dispose de plus d'un an de runway. La baisse de 6,53% est une prise de bénéfices classique post-publication sur un titre qui avait fortement rebondi ces derniers mois (+220% sur 1 an selon les données historiques Boursorama).</p>
+    <h3>Pourquoi le calendrier est plus court que la majorité des dossiers biotech :</h3>
+    <p>DBV Technologies dispose d'un arsenal réglementaire que peu de biotechs peuvent revendiquer simultanément : Fast Track Designation (2012), Breakthrough Therapy Designation (2015) et Priority Review demandée. Ces trois désignations cumulées signifient que la FDA a multiplié ses interactions avec DBV depuis des années, connaît très bien le dossier, et s'est engagée à une revue accélérée. Si la Priority Review est accordée (très probable avec la BTD), le délai PDUFA tombe à ~6 mois — soit une décision FDA potentiellement avant la fin de l'année 2026. C'est une fenêtre de catalyseur binaire très proche. Pour les toddlers (1-3 ans), la FDA a déjà confirmé le pathway d'Approbation Accélérée en décembre 2024 — encore une simplification réglementaire. L'historique de refus de 2020 (problème de colle) est documenté et résolu : le patch commercial a été utilisé sur 304 sujets avec 234 695 patient-jours.</p>
 
-    <h3 style="margin-top:14px">Le catalyseur absolu : le dépôt de la BLA pour les 4-7 ans :</h3>
-    <p>Le dossier DBV en 2026 se résume à une question : la FDA accordera-t-elle l'approbation ? Avec une Phase 3 positive, un alignement FDA obtenu sur les données de sécurité, et une BLA imminente, DBV a fait sa partie du travail. Le marché cible est considérable : 14,5 millions de personnes allergiques aux arachides aux USA éligibles. Si la FDA approuve, DBV sera le premier patch EPIT approuvé au monde — un premium de valorisation considérable. Si la FDA émet une CRL (lettre de réponse complète), le titre chuterait violemment. C'est le risque binaire classique du stade pre-approbation, qui ne peut être contourné que par une diversification du portefeuille.</p>
+    <h3 style="margin-top:14px">Ce que la baisse d'aujourd'hui signifie réellement :</h3>
+    <p>La baisse de 6,53% du 04/05 est une réaction post-publication classique sur un titre qui avait fortement rebondi (+220% sur 1 an). Les résultats Q1 n'apportent aucune mauvaise surprise réglementaire : le BLA est en bonne voie avant le 30 juin, la tréso est en hausse, et le programme toddlers avance. Le marché sanctionne mécaniquement l'élargissement de la perte (47,6 vs 27,1 M$) sans distinguer que c'est une montée en charge commerciale planifiée. Le support Fibonacci LT à 2,975 € (Golden Ratio) tient — c'est le niveau à surveiller pour s'assurer que la correction reste dans une logique de consolidation saine.</p>
 
     <div class="conclu">
       <span class="clabel">⚡ Niveaux Techniques & Catalyseurs · ⚠️ 1 ADS (Nasdaq DBVT) = 5 actions (Euronext DBV)</span>
-      <span class="cline">COURS : 3,393 € · SUPPORT CT : 3,245 € (38,2% Fib CT) · SUPPORT LT : 2,975 € (61,8% Fib LT)</span>
-      <span class="cline">RÉSISTANCES : 3,572 € (50% CT · +5,3%) → 3,899 € (61,8% CT · +15%) → 4,063 € (PRT)</span>
+      <span class="cline">COURS : 3,393 € · SUPPORT CT : 3,245 € (38,2%) · SUPPORT LT : 2,975 € (61,8% Golden Ratio) · ne pas perdre</span>
+      <span class="cline">RÉSISTANCES : 3,572 € (50% Fib CT · +5%) → 3,899 € (61,8% Fib CT · +15%) → 4,063 € (horizontal PRT)</span>
       <span style="color:#fde68a">
-        🔴 <strong style="color:var(--red)">Catalyseur #1 IMMINENT</strong> : Dépôt BLA Viaskin Peanut 4-7 ans · S1 2026 · Dans les semaines<br>
-        💰 <strong style="color:var(--green)">Tréso 229 M$</strong> · Runway T2 2027 · Burn ~47 M$/T · 5+ trimestres autonomie<br>
-        📅 <strong style="color:var(--yellow)">H2 2026</strong> : BLA toddlers 1-3 ans · Démarrage THRIVE (6-12 mois)<br>
-        📅 <strong style="color:var(--yellow)">~10-12 mois après BLA</strong> : PDUFA date → décision FDA → catalyseur binaire ±50%<br>
-        🎯 Support LT : 2,975 € (61,8% Fib LT = Golden Ratio) · Ne pas perdre ce niveau<br>
-        ⚠️ CRL FDA = risque principal · 1 ADS = 5 actions (Euronext) à garder en tête
+        🔴 <strong style="color:var(--red)">Catalyseur #1 — Avant 30/06/2026</strong> : Dépôt BLA Viaskin Peanut 4-7 ans<br>
+        🏛️ <strong style="color:var(--indigo)">Arsenal FDA</strong> : Fast Track (2012) + Breakthrough Therapy (2015) + Priority Review demandée<br>
+        ⏱️ <strong style="color:var(--yellow)">PDUFA estimé ~fin 2026</strong> si Priority Review accordée (~6 mois) · vs ~mi-2027 si revue standard<br>
+        💰 <strong style="color:var(--green)">Tréso 229 M$ · Runway T2 2027</strong> · Burn ~47 M$/T · 5 trimestres d'autonomie<br>
+        📅 <strong style="color:var(--yellow)">H2 2026</strong> : BLA toddlers (Accelerated Approval) + THRIVE (6-12 mois) + résultats COMFORT<br>
+        ⚠️ Risque principal : CRL FDA (historique 2020 résolu mais non nul) · Décision binaire ±50%
       </span>
     </div>
   </div>
@@ -466,14 +544,12 @@
 <footer>
   <div style="max-width:980px;margin:0 auto;padding:0 20px">
     <strong style="color:#6872a8;font-size:12px">Sources documentées et vérifiées :</strong><br>
-    PRT 1S DBV (04/05/2026 14:41, Temps Réel) · RSI 52,69 · MACD −0,207 · Cours 3,393€ (−6,53%) · Fib LT : 0,51€ (0%) → 4,499€ (100%) · 61,8%=2,975€ · Fib CT : 2,188€ (0%) → 4,499€ (100%) · 38,2%=3,245€ · 50%=3,572€ · 61,8%=3,899€ · Horizontal PRT rouge : 4,063€ · Parité ADS : 1 ADS DBVT (Nasdaq) = 5 actions DBV (Euronext) depuis nov. 2024 · DBVT ~20,30$ au 04/05/2026 ·
-    <strong>Résultats Q1 2026 (30/04/2026) :</strong> R&D 33,4 M$ (vs 21,5 M$ Q1 2025) · SG&A 10,5 M$ (vs 5,6 M$) · Perte nette 47,6 M$ (vs 27,1 M$) · Perte/action −0,11$ (vs −0,26$) · Tréso 229 M$ au 31/03/2026 (vs 194 M$ 31/12/2025) · Exercice warrants PIPE +94 M$ brut janvier 2026 · Runway T2 2027 (dbv-technologies.com / biospace.com / stocktitan.net, 30/04-01/05/2026) ·
-    <strong>Milestones 2026 :</strong> Phase 3 positive Q4 2025 · Alignement FDA sécurité Q1 2025 · BLA 4-7 ans S1 2026 confirmé · BLA 1-3 ans H2 2026 · Étude Phase 2 THRIVE (nourrissons 6-12 mois) annoncée · COMFORT Toddlers en cours · VITESSE OLE en cours (dbv-technologies.com) ·
-    Invest Securities : "résultats sans surprise majeure, montée en charge cohérente" (abcbourse.com, 04/05/2026) · ISIN FR0010417345 · Châtillon, France + Warren NJ
+    PRT 1S DBV (04/05/2026 14:41, TR) · RSI 52,69 · MACD −0,207 · Cours 3,393€ (−6,53%) · Fib LT : 0,51€ (0%) → 4,499€ (100%) · 61,8%=2,975€ · Fib CT : 2,188€ (0%) → 4,499€ (100%) · 38,2%=3,245€ · 50%=3,572€ · 61,8%=3,899€ · PRT horizontal rouge 4,063€ · Parité 1 ADS=5 actions (nov. 2024) · DBVT ~20,30$ ·
+    <strong>Désignations FDA :</strong> Fast Track 2012 + Breakthrough Therapy 2015 (pharmaceutical-business-review.com, 2019) · Priority Review demandée pour BLA 4-7 ans (tickerreport.com, 14/02/2026 : CEO Tassé "intends to request Priority Review") · BLA avant 30 juin 2026 (ibid.) · Phase 3 VITESSE positive 16/12/2025, "eligible for priority review" (dbv-technologies.com globenewswire.com 16/12/2025 ; biopharmadive.com 17/12/2025) · Aligned. FDA Accél. Appr. toddlers 1-3 ans déc. 2024, patch commercial 304 sujets 234 695 patient-jours (dbv-technologies.com 11/12/2024) ·
+    <strong>Q1 2026 (30/04/2026) :</strong> R&D 33,4 M$ · SG&A 10,5 M$ · Perte 47,6 M$ · Perte/action −0,11$ · Tréso 229 M$ · Runway T2 2027 · Warrants +94 M$ jan. 2026 · THRIVE Phase 2 (6-12 mois) annoncée (dbv-technologies.com / biospace.com / stocktitan.net, 30/04-01/05/2026) · Invest Securities : "sans surprise majeure" (abcbourse.com, 04/05/2026) · ISIN FR0010417345 · Châtillon + Warren NJ
     <br><br>
     <span style="color:#3a4060">Analyse réalisée le <strong style="color:#4a5080">04 mai 2026 à 14h43</strong> · NPC — Pas un conseil en investissement · DYOR · Biotech pré-approbation = risque binaire élevé · Performances passées ne préjugent pas des performances futures.</span>
   </div>
 </footer>
-
 </body>
 </html>
